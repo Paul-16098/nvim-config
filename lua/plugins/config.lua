@@ -57,7 +57,11 @@ return {
 	},
 	{
 		"neovim/nvim-lspconfig",
+		---@module "lspconfig"
 		opts = {
+			codelens = {
+				enabled = true
+			},
 			---@type vim.diagnostic.Opts
 			diagnostics = {
 				severity_sort = true,
@@ -71,7 +75,7 @@ return {
 					severity = { min = vim.diagnostic.severity.WARN }
 				},
 			},
-		},
+		}
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
