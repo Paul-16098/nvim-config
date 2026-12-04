@@ -41,12 +41,6 @@ vim.api.nvim_create_user_command("Cccc", function(args)
 		end
 	end
 
-	-- 按 cognitive 降序，:cfirst 直接跳到最复杂的函数
-	table.sort(qf, function(a, b)
-		return (tonumber(a.text:match("cognitive: (%d+)")) or 0)
-			> (tonumber(b.text:match("cognitive: (%d+)")) or 0)
-	end)
-
 	vim.fn.setqflist({}, "r", { title = "cccc", items = qf })
 	local ok_trouble, trouble = pcall(require, "trouble")
 	if ok_trouble then trouble.open("quickfix") else vim.cmd("copen") end
