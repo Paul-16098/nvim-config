@@ -46,19 +46,6 @@ vim.opt.scrolloff = 9
 
 vim.opt.wrap = true
 vim.opt.breakindent = true
--- Custom wrapper around Snacks' statuscolumn to support soft-wrap symbols
-function _G.custom_statuscolumn()
-	-- If it's a soft-wrapped line segment, display the wrap symbol in the number column
-	if vim.v.virtnum > 0 then
-		return "  ↪ %="
-	end
-
-	-- Otherwise, delegate entirely to Snacks.statuscolumn for normal lines
-	return require("snacks.statuscolumn").get()
-end
-
--- Set Neovim's statuscolumn option to use our wrapper
-vim.opt.statuscolumn = "%!v:lua.custom_statuscolumn()"
 
 vim.opt.showcmdloc = 'statusline'
 
