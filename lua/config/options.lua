@@ -52,3 +52,5 @@ vim.opt.showcmdloc = 'statusline'
 vim.opt.inccommand = "split"
 
 vim.o.exrc = true
+
+vim.g.lazyvim_blink_main = true
