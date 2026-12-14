@@ -62,3 +62,8 @@ vim.keymap.set({ "n", "i" }, "<C-M-Down>", "Q<Down>", { desc = "Add Multi-Cursor
 vim.keymap.del('n', "<leader>us")
 
 vim.keymap.set("n", "<F2>", "<leader>cr", { remap = true })
+
+vim.keymap.set('n', "<C-down>", "<C-j>", { remap = true })
+vim.keymap.set('n', "<C-up>", "<C-k>", { remap = true })
+vim.keymap.del('n', '<C-h>')
+vim.keymap.del('n', '<C-l>')
