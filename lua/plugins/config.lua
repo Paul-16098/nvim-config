@@ -47,6 +47,11 @@ return {
 					projects = {
 						patterns = { ".git", ".venv", ".github", ".gitignore", "pyproject.toml" },
 						dev = { "~\\Documents\\git" },
+						confirm = function(self, item, action)
+							Snacks.picker.actions.load_session(self, item)
+							-- restart nvim to load `.nvim.lua`
+							vim.cmd("restart")
+						end
 					},
 				}
 			}
