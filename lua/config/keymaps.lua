@@ -64,3 +64,5 @@ vim.keymap.set('n', "<C-down>", "<C-j>", { remap = true })
 vim.keymap.set('n', "<C-up>", "<C-k>", { remap = true })
 vim.keymap.del('n', '<C-h>')
 vim.keymap.del('n', '<C-l>')
+
+vim.keymap.set('n', '<C-t>', "<cmd>:ene<CR>")
