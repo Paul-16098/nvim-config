@@ -39,17 +39,38 @@ vim.keymap.set({ "n", "x" }, "<PageDown>", "<C-f>", { desc = "Page Down" })
 
 vim.keymap.set("n", "<M-z>", "<leader>uw", { remap = true })
 
--- Move lines up and down in Normal mode
-vim.keymap.set("n", "<A-down>", "<cmd>execute 'move .+' . v:count1<CR>==", { desc = "Move Line Down" })
-vim.keymap.set("n", "<A-up>", "<cmd>execute 'move .-' . (v:count1 + 1)<CR>==", { desc = "Move Line Up" })
 
--- Move lines up and down in Visual mode (preserves selection & auto-indents)
-vim.keymap.set("v", "<A-down>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<CR>gv=gv", { desc = "Move Selection Down" })
-vim.keymap.set("v", "<A-up>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<CR>gv=gv", { desc = "Move Selection Up" })
+-- 移动行/选区：Normal、Visual、Insert 模式
+local function make_rhs(dir, mode)
+	local is_down = dir == "down"
+	local sign = is_down and "+" or "-"
+	local offset = is_down and "v:count1" or "(v:count1 + 1)"
 
--- Move lines up and down in Insert mode
-vim.keymap.set("i", "<A-down>", "<Esc><cmd>m .+1<CR>==gi", { desc = "Move Line Down" })
-vim.keymap.set("i", "<A-up>", "<Esc><cmd>m .-2<CR>==gi", { desc = "Move Line Up" })
+	if mode == "n" then
+		return ("<cmd>execute 'move .%s' . %s<CR>=="):format(sign, offset)
+	elseif mode == "v" then
+		local anchor = is_down and "'>" or "'<"
+		return (":<C-u>execute \"'<,'>move %s%s\" . %s<CR>gv=gv")
+			:format(anchor, sign, offset)
+	else -- i
+		local delta = is_down and "1" or "2"
+		return ("<Esc><cmd>m .%s%s<CR>==gi"):format(sign, delta)
+	end
+end
+
+local dirs = {
+	{ key = "<A-down>", dir = "down", desc = "Down" },
+	{ key = "<A-up>",   dir = "up",   desc = "Up" },
+}
+
+for _, d in ipairs(dirs) do
+	for _, mode in ipairs({ "n", "v", "i" }) do
+		vim.keymap.set(mode, d.key, make_rhs(d.dir, mode), {
+			silent = true,
+			desc = ("Move %s %s"):format(mode == "v" and "Selection" or "Line", d.desc),
+		})
+	end
+end
 
 -- Bind Ctrl+Alt+Up / Ctrl+Alt+Down (Neovim uses <C-M-...> for Control + Alt)
 vim.keymap.set({ "n", "i" }, "<C-M-Up>", "Q<up>", { desc = "Add Multi-Cursor Above" })
