@@ -37,10 +37,7 @@ vim.keymap.set({ "n", "x" }, "<C-Right>", "w", { desc = "Move next word start" }
 vim.keymap.set({ "n", "x" }, "<PageUp>", "<C-b>", { desc = "Page Up" })
 vim.keymap.set({ "n", "x" }, "<PageDown>", "<C-f>", { desc = "Page Down" })
 
-vim.keymap.set("n", "<M-z>", function()
-	vim.wo.wrap = not vim.wo.wrap
-	print("Wrap: " .. (vim.wo.wrap and "Enabled" or "Disabled"))
-end, { desc = "Toggle Soft Wrap" })
+vim.keymap.set("n", "<M-z>", "<leader>uw", { remap = true })
 
 -- Move lines up and down in Normal mode
 vim.keymap.set("n", "<A-down>", "<cmd>execute 'move .+' . v:count1<CR>==", { desc = "Move Line Down" })
