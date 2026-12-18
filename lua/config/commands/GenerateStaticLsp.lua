@@ -12,6 +12,8 @@ local excluded_binaries = {
 	perl = true,
 }
 
+local util = require("config.util")
+
 vim.api.nvim_create_user_command("GenerateStaticLsp", function()
 	local configs = vim.lsp.get_configs()
 
@@ -27,9 +29,17 @@ vim.api.nvim_create_user_command("GenerateStaticLsp", function()
 			local exe = nil
 			if type(cmd) == "table" then
 				exe = cmd[1]
-			elseif type(cmd) == "string" then
-				exe = cmd
-			elseif type(cmd) == "nil" then
+			elseif type(cmd) == "function" then
+				local source = util.ast.get_function_source(cmd)
+				if source then
+					local m = source:match("vim%.lsp%.rpc%.start%s*%(%s*{%s*['\"]([^'\"]+)['\"]")
+					if m then
+						exe = m
+					else
+						print(config.name .. ": not support cmd function source is ", source)
+					end
+				end
+			elseif type(cmd) == nil then
 			else
 				print(config.name .. ": not support cmd is ", vim.inspect(cmd))
 			end
