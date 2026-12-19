@@ -17,4 +17,25 @@ return {
 			},
 		},
 	},
+	{
+		"mfussenegger/nvim-dap",
+		config = function()
+			local dap = require('dap')
+
+			dap.adapters.nu = {
+				type = 'executable',
+				command = 'nu',
+				args = { '--dap' },
+			}
+
+			dap.configurations.nu = {
+				{
+					type = 'nu',
+					request = 'launch',
+					name = 'Debug this script',
+					program = '${file}',
+				},
+			}
+		end,
+	}
 }
