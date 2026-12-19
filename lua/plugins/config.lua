@@ -1,3 +1,11 @@
+vim.api.nvim_create_autocmd('User', {
+	pattern = 'PersistenceLoadPost',
+	-- pattern = 'PersistenceLoadPost',
+	once = true,
+	command = 'restart'
+})
+
+
 ---@type LazySpec
 return {
 	{
@@ -47,11 +55,6 @@ return {
 					projects = {
 						patterns = { ".git", ".venv", ".github", ".gitignore", "pyproject.toml" },
 						dev = { "~\\Documents\\git" },
-						confirm = function(self, item, action)
-							Snacks.picker.actions.load_session(self, item)
-							-- restart nvim to load `.nvim.lua`
-							vim.cmd("restart")
-						end
 					},
 				}
 			}
