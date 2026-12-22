@@ -36,7 +36,8 @@ vim.opt.virtualedit = "onemore"
 vim.opt.whichwrap = "<,>,[,]"
 vim.opt.winborder = "rounded"
 
-vim.opt.spell = false
+vim.opt.spelllang = { "en", "cjk" }
+vim.opt.spelloptions = "camel"
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
