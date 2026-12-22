@@ -8,13 +8,13 @@ local function del(mode, k)
 	local exists = true
 	if type(mode) == "table" then
 		for _, m in ipairs(mode) do
-			if vim.fn.maparg(k, m) == '' then
+			if vim.fn.maparg(k, m) == "" then
 				exists = false
 				break
 			end
 		end
 	else
-		exists = vim.fn.maparg(k, mode) ~= ''
+		exists = vim.fn.maparg(k, mode) ~= ""
 	end
 	if exists then
 		vim.keymap.del(mode, k)
@@ -60,7 +60,6 @@ set({ "n", "x" }, "<PageDown>", "<C-f>", { desc = "Page Down" })
 
 set("n", "<M-z>", "<leader>uw", { remap = true })
 
-
 -- 移动行/选区：Normal、Visual、Insert 模式
 local function make_rhs(dir, mode)
 	local is_down = dir == "down"
@@ -71,8 +70,7 @@ local function make_rhs(dir, mode)
 		return ("<cmd>execute 'move .%s' . %s<CR>=="):format(sign, offset)
 	elseif mode == "v" then
 		local anchor = is_down and "'>" or "'<"
-		return (":<C-u>execute \"'<,'>move %s%s\" . %s<CR>gv=gv")
-			:format(anchor, sign, offset)
+		return (":<C-u>execute \"'<,'>move %s%s\" . %s<CR>gv=gv"):format(anchor, sign, offset)
 	else -- i
 		local delta = is_down and "1" or "2"
 		return ("<Esc><cmd>m .%s%s<CR>==gi"):format(sign, delta)
@@ -81,7 +79,7 @@ end
 
 local dirs = {
 	{ key = "<A-down>", dir = "down", desc = "Down" },
-	{ key = "<A-up>",   dir = "up",   desc = "Up" },
+	{ key = "<A-up>", dir = "up", desc = "Up" },
 }
 
 for _, d in ipairs(dirs) do
@@ -98,16 +96,13 @@ set({ "n", "i" }, "<C-M-Up>", "Q<up>", { desc = "Add Multi-Cursor Above" })
 
 set({ "n", "i" }, "<C-M-Down>", "Q<Down>", { desc = "Add Multi-Cursor Below" })
 
-del('n', "<leader>us")
+del("n", "<leader>us")
 
 set("n", "<F2>", "<leader>cr", { remap = true })
 
-set('n', "<C-down>", "<C-j>", { remap = true })
-set('n', "<C-up>", "<C-k>", { remap = true })
-del('n', '<C-h>')
-del('n', '<C-l>')
+set("n", "<C-down>", "<C-j>", { remap = true })
+set("n", "<C-up>", "<C-k>", { remap = true })
+del("n", "<C-h>")
+del("n", "<C-l>")
 
-set('n', '<C-t>', "<cmd>:ene<CR>")
-
-del('n', 'zg')
-del('n', 'zw')
+set("n", "<C-t>", "<cmd>:ene<CR>")
