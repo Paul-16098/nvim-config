@@ -78,5 +78,17 @@ M.ast.matches_dot_path = function(node, path, src)
 	return false
 end
 
+M.table = {}
+---@param tbl table
+---@param value any
+---@return boolean
+M.table.contains = function(tbl, value)
+	for _, v in pairs(tbl) do
+		if v == value then
+			return true
+		end
+	end
+	return false
+end
 
 return M
