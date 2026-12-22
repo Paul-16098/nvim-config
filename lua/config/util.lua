@@ -1,7 +1,6 @@
 ---@type table
 local M = {}
 
-
 M.str = {}
 
 ---@param src string
@@ -21,7 +20,6 @@ M.str.contains = function(src, pattern, plain)
 	end
 	error("pattern must be string or table")
 end
-
 
 M.ast = {}
 
@@ -56,19 +54,25 @@ end
 --- @param src string
 --- @return boolean
 M.ast.matches_dot_path = function(node, path, src)
-	if #path == 0 then return false end
+	if #path == 0 then
+		return false
+	end
 	local t = node:type()
-	if t == 'identifier' then
+	if t == "identifier" then
 		return #path == 1 and vim.treesitter.get_node_text(node, src) == path[1]
-	elseif t == 'dot_index_expression' then
-		local tbl = node:field('table')[1]
-		local field = node:field('field')[1]
-		if not tbl or not field then return false end
+	elseif t == "dot_index_expression" then
+		local tbl = node:field("table")[1]
+		local field = node:field("field")[1]
+		if not tbl or not field then
+			return false
+		end
 		if vim.treesitter.get_node_text(field, src) ~= path[#path] then
 			return false
 		end
 		local sub = {}
-		for i = 1, #path - 1 do sub[i] = path[i] end
+		for i = 1, #path - 1 do
+			sub[i] = path[i]
+		end
 		return M.ast.matches_dot_path(tbl, sub, src)
 	end
 	return false
