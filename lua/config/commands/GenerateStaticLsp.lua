@@ -1,15 +1,15 @@
 local excluded_name = {
-	gitlab_duo = true,
-	rust_analyzer = true,
+	"gitlab_duo",
+	"rust_analyzer",
 }
 local excluded_binaries = {
-	npm = true,
-	dotnet = true,
-	npx = true,
-	python = true,
-	java = true,
-	node = true,
-	perl = true,
+	"npm",
+	"dotnet",
+	"npx",
+	"python",
+	"java",
+	"node",
+	"perl",
 }
 
 local util = require("config.util")
@@ -24,7 +24,7 @@ vim.api.nvim_create_user_command("GenerateStaticLsp", function()
 		"-- ==========================================================",
 	}
 	for _, config in ipairs(configs) do
-		if not excluded_name[config.name] then
+		if not util.table.contains(excluded_name, config.name) then
 			local cmd = config.cmd
 			local exe = nil
 			if type(cmd) == "table" then
@@ -45,11 +45,17 @@ vim.api.nvim_create_user_command("GenerateStaticLsp", function()
 			end
 
 			if exe then
-				if not excluded_binaries[exe] then
+				if not util.table.contains(excluded_binaries, exe) then
 					if vim.fn.executable(exe) == 1 then
-						table.insert(lines,
-							string.format('vim.lsp.enable(%q) -- %s: %s', config.name, vim.inspect(cmd),
-								vim.fn.exepath(exe)))
+						table.insert(
+							lines,
+							string.format(
+								"vim.lsp.enable(%q) -- %s: %s",
+								config.name,
+								vim.inspect(cmd),
+								vim.fn.exepath(exe)
+							)
+						)
 					end
 				else
 					print(config.name .. ": ignore by bin(" .. exe .. ")")
@@ -59,8 +65,6 @@ vim.api.nvim_create_user_command("GenerateStaticLsp", function()
 			print(config.name .. ": ignore by name")
 		end
 	end
-
-
 
 	local target_path = vim.fn.stdpath("config") .. "/lua/config/auto_enabled_lsp.lua"
 	local file, err = io.open(target_path, "w")
