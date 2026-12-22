@@ -10,23 +10,7 @@
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	callback = function(ft)
-		if
-			require("config.util").table.contains({
-				"noice",
-				"snacks_notif",
-				"blink-cmp-menu",
-				"snacks_layout_box",
-				"snacks_picker_input",
-				"snacks_picker_list",
-				"snacks_picker_preview",
-				"snacks_win_backdrop",
-				"snacks_terminal",
-				"snacks_win_backdrop",
-				"flash_prompt",
-				"blink-cmp-documentation",
-				"yazi",
-			}, ft.match)
-		then
+		if require("config.util").table.contains(vim.g.spell_disabled_filetypes, ft.match) then
 			return
 		end
 

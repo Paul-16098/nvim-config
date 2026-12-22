@@ -33,9 +33,31 @@ vim.opt.virtualedit = "onemore"
 vim.opt.whichwrap = "<,>,[,]"
 vim.opt.winborder = "rounded"
 
+vim.opt.spell = true
 vim.opt.spelllang = { "en", "cjk" }
 vim.opt.spelloptions = "camel"
 vim.opt.spellfile = vim.fn.stdpath("data") .. "/site/spell/en.utf-8.add"
+vim.g.spell_disabled_filetypes = {
+	"noice",
+	"snacks_notif",
+	"blink-cmp-menu",
+	"snacks_layout_box",
+	"snacks_picker_input",
+	"snacks_picker_list",
+	"snacks_picker_preview",
+	"snacks_win_backdrop",
+	"snacks_terminal",
+	"snacks_win_backdrop",
+	"flash_prompt",
+	"blink-cmp-documentation",
+	"yazi",
+	"snacks_input",
+	"trouble",
+	"lazy",
+	"help",
+	"lazy_backdrop",
+	"checkhealth",
+}
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
