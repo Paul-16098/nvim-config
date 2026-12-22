@@ -11,8 +11,8 @@ vim.opt.shellxquote = ""
 vim.opt.shellquote = ""
 vim.opt.shellcmdflag = "-c"
 
-if vim.loop.os_uname().sysname == 'Windows_NT' then
-	vim.g.clipboard = 'win32yank'
+if vim.loop.os_uname().sysname == "Windows_NT" then
+	vim.g.clipboard = "win32yank"
 end
 
 vim.g.snacks_animate = false
@@ -21,23 +21,21 @@ vim.opt.list = true
 vim.opt.listchars = {
 	space = "·",
 	nbsp = "⍽",
-	tab = "→·", -- '→' is the starting character, '·' (tabpad) repeats for the rest
-	-- eol = "⏎", -- Helix 'newline' maps to Neovim 'eol' (end of line)
+	tab = "→·",
 }
 
--- Set tabs to 4 spaces
-vim.opt.tabstop = 4       -- Number of spaces a <Tab> in the file counts for
-vim.opt.shiftwidth = 4    -- Number of spaces used for auto-indenting (e.g., >>, <<, or auto-indent)
-vim.opt.expandtab = false -- Convert <Tab> keypresses into spaces automatically
-vim.opt.softtabstop = 4   -- Number of spaces a <Tab> feels like while editing (deleting/inserting)
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = false
+vim.opt.softtabstop = 4
 
--- Allow virtual cursor positioning past the end of the line
 vim.opt.virtualedit = "onemore"
 vim.opt.whichwrap = "<,>,[,]"
 vim.opt.winborder = "rounded"
 
 vim.opt.spelllang = { "en", "cjk" }
 vim.opt.spelloptions = "camel"
+vim.opt.spellfile = vim.fn.stdpath("data") .. "/site/spell/en.utf-8.add"
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
@@ -48,7 +46,7 @@ vim.opt.scrolloff = 9
 vim.opt.wrap = true
 vim.opt.breakindent = true
 
-vim.opt.showcmdloc = 'statusline'
+vim.opt.showcmdloc = "statusline"
 
 vim.opt.inccommand = "split"
 

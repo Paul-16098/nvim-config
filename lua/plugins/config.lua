@@ -1,11 +1,3 @@
-vim.api.nvim_create_autocmd('User', {
-	pattern = 'PersistenceLoadPost',
-	-- pattern = 'PersistenceLoadPost',
-	once = true,
-	command = 'restart'
-})
-
-
 ---@type LazySpec
 return {
 	{
@@ -32,19 +24,26 @@ return {
 						patterns = { ".git", ".venv", ".github", ".gitignore", "pyproject.toml" },
 						dev = { "~\\Documents\\git" },
 					},
-				}
-			}
+				},
+				win = {
+					list = {
+						wo = {
+							wrap = true,
+						},
+					},
+				},
+			},
 		},
 		keys = {
-			{ "<leader>e", false }
-		}
+			{ "<leader>e", false },
+		},
 	},
 	{
 		"neovim/nvim-lspconfig",
 		---@module "lspconfig"
 		opts = {
 			codelens = {
-				enabled = true
+				enabled = true,
 			},
 			---@type vim.diagnostic.Opts
 			diagnostics = {
@@ -56,10 +55,10 @@ return {
 				},
 				virtual_text = {
 					current_line = false,
-					severity = { min = vim.diagnostic.severity.WARN }
+					severity = { min = vim.diagnostic.severity.WARN },
 				},
 			},
-		}
+		},
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
@@ -67,12 +66,12 @@ return {
 			install = {
 				compilers = { "cl" },
 			},
-		}
+		},
 	},
 	{
 		"smjonas/inc-rename.nvim",
 		opts = {
-			save_in_cmdline_history = false
-		}
-	}
+			save_in_cmdline_history = false,
+		},
+	},
 }
