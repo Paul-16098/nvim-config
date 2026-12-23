@@ -20,6 +20,17 @@ M.str.contains = function(src, pattern, plain)
 	end
 	error("pattern must be string or table")
 end
+---@param src string
+---@param sep string?
+---@return string[]
+M.str.split = function(src, sep)
+	local sep = sep or "%s+"
+	local result = {}
+	for part in string.gmatch(src, "([^" .. sep .. "]+)") do
+		table.insert(result, part)
+	end
+	return result
+end
 
 M.ast = {}
 
