@@ -106,3 +106,9 @@ del("n", "<C-h>")
 del("n", "<C-l>")
 
 set("n", "<C-t>", "<cmd>:ene<CR>")
+
+del("n", "<leader>qq")
+del("n", "<leader>qd")
+del("n", "<leader>ql")
+del("n", "<leader>qs")
+del("n", "<leader>qS")
