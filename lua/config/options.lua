@@ -38,6 +38,7 @@ vim.opt.spelllang = { "en", "cjk" }
 vim.opt.spelloptions = "camel"
 vim.opt.spellfile = vim.fn.stdpath("data") .. "/site/spell/en.utf-8.add"
 vim.g.spell_disabled_filetypes = {
+	"",
 	"noice",
 	"snacks_notif",
 	"blink-cmp-menu",
@@ -57,6 +58,11 @@ vim.g.spell_disabled_filetypes = {
 	"help",
 	"lazy_backdrop",
 	"checkhealth",
+	"OverseerForm",
+	"OverseerOutput",
+	"snacks_win",
+	"snacks_win_help",
+	"OverseerList",
 }
 
 vim.g.loaded_netrw = 1
