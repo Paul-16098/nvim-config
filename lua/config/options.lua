@@ -63,6 +63,8 @@ vim.g.spell_disabled_filetypes = {
 	"snacks_win",
 	"snacks_win_help",
 	"OverseerList",
+	"bigfile",
+	"qf",
 }
 
 vim.g.loaded_netrw = 1
